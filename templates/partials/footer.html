@@ -1,12 +1,12 @@
 {% load static %}
-<footer class="bg-pitch-black border-t border-blood/30">
+<footer class="bg-stark-white border-t border-blood/30">
     <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-24 text-center">
 
-        <span class="font-display font-bold text-xs tracking-[0.3em] uppercase text-blood block mb-6">
+        <span class="font-display font-bold text-xs tracking-[0.3em] uppercase text-pitch-black block mb-6">
             Contact Us
         </span>
         <a href="mailto:hoodranked2@gmail.com"
-            class="font-display font-black text-xl md:text-4xl tracking-wide uppercase text-blood hover:text-stark-white transition-colors block mb-20 break-all">
+            class="font-display font-black text-xl md:text-4xl tracking-wide uppercase text-pitch-black hover:text-stark-white transition-colors block mb-20 break-all">
             <!-- INFO@hoodranked.com -->
             HOODRANKED2@GMAIL.COM
         </a>
@@ -17,16 +17,16 @@
             </span>
             <nav class="flex flex-col gap-3">
                 <a href="{% url 'store:contact' %}"
-                    class="font-mono text-[11px] tracking-widest uppercase text-outline hover:text-stark-white transition-colors">Contact
+                    class="font-mono text-[11px] tracking-widest uppercase text-outline text-pitch-black transition-colors">Contact
                     Information</a>
                 <a href="{% url 'store:privacy' %}"
-                    class="font-mono text-[11px] tracking-widest uppercase text-outline hover:text-stark-white transition-colors">Privacy
+                    class="font-mono text-[11px] tracking-widest uppercase text-outline text-pitch-black transition-colors">Privacy
                     Policy</a>
                 <a href="{% url 'store:terms' %}"
-                    class="font-mono text-[11px] tracking-widest uppercase text-outline hover:text-stark-white transition-colors">Terms
+                    class="font-mono text-[11px] tracking-widest uppercase text-outline text-pitch-black transition-colors">Terms
                     of Service</a>
                 <a href="{% url 'orders:track_order' %}"
-                    class="font-mono text-[11px] tracking-widest uppercase text-outline hover:text-stark-white transition-colors">Track
+                    class="font-mono text-[11px] tracking-widest uppercase text-outline text-pitch-black transition-colors">Track
                     Order</a>
             </nav>
         </div>
@@ -34,6 +34,6 @@
     </div>
 
     <div class="border-t border-blood/20 py-6 text-center">
-        <p class="font-mono text-[9px] tracking-widest text-outline/60">&copy; {% now "Y" %} HOODRANKED</p>
+        <p class="font-mono text-[9px] tracking-widest text-outline/60 text-pitch-black">&copy; {% now "Y" %} HOODRANKED</p>
     </div>
 </footer>
