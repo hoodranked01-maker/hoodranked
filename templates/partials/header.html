@@ -36,11 +36,11 @@
             <a href="{% url 'store:cart' %}" aria-label="Cart" class="hover:opacity-70 transition-opacity relative">
                 <span class="material-symbols-outlined text-black">shopping_bag</span>
                 <span
-                    class="cart-count absolute -top-1.5 -right-1.5 bg-stark-white text-pitch-black text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">{{ cart_count|default:"0" }}</span>
+                    class="cart-count absolute -top-1.5 -right-1.5 text-stark-white bg-pitch-black text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">{{ cart_count|default:"0" }}</span>
             </a>
 
             <button type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-drawer"
-                class="md:hidden relative w-6 h-6" data-mobile-menu-toggle>
+                class="md:hidden relative w-6 h-6 text-pitch-black" data-mobile-menu-toggle>
                 <span class="material-symbols-outlined absolute inset-0 transition-all duration-300"
                     data-menu-icon-open>menu</span>
                 <span class="material-symbols-outlined absolute inset-0 opacity-0 scale-75 transition-all duration-300"
