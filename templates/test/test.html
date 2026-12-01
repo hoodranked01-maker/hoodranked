@@ -2,7 +2,7 @@
 {% load static %}
 {% load humanize %}
 
-{% block body_class %}has-transparent-header bg-black{% endblock %}
+{% block body_class %}has-transparent-header bg-pitch-black{% endblock %}
 {% block announcement_bar %}{% endblock %}
 
 {% block extra_head %}
@@ -82,7 +82,7 @@
     <div class="absolute inset-0 bg-black/20"></div>
 
     <!-- Content -->
-    <div class="relative z-10 h-full flex items-end px-margin-mobile md:px-margin-desktop pb-16 md:pb-24">
+    <!-- <div class="relative z-10 h-full flex items-end px-margin-mobile md:px-margin-desktop pb-16 md:pb-24">
         <div class="max-w-xl">
             <p class="font-mono text-label-caps text-white/70 mb-3">COMING SOON</p>
             <h2 class="font-display font-black uppercase text-4xl md:text-6xl text-white leading-none">
@@ -93,10 +93,10 @@
             </p>
             <a href="{% url 'products:store' %}"
                 class="mt-6 inline-block px-8 py-3 bg-white text-black font-body font-bold uppercase tracking-widest text-sm hover:bg-outline transition-colors">
-                Get Notified
+                Browse Shop
             </a>
         </div>
-    </div>
+    </div> -->
 
     <!-- Scroll cue -->
     <a href="#drop-carousel" aria-label="Scroll down"
@@ -107,7 +107,7 @@
     </a>
 </section>
 
-<section class="relative bg-black text-white pt-28 pb-16 md:pt-36 overflow-hidden">
+<section class="relative bg-pitch-black text-stark-white pt-28 pb-16 md:pt-36 overflow-hidden">
     <!-- <h1 class="text-center font-display font-black uppercase text-4xl md:text-7xl tracking-wider mb-10 md:mb-14"
         style="text-shadow: 0 0 20px rgba(255,255,255,.55), 0 0 40px rgba(255,255,255,.25);">
         HOODRANKED
@@ -131,13 +131,13 @@
     <!-- Arrows -->
     <div class="flex items-center justify-center gap-6 mt-6">
         <button id="drop-prev" aria-label="Previous"
-            class="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+            class="w-12 h-12 bg-stark-white rounded-full border border-stark-white/40 flex items-center justify-center hover:bg-stark-white hover:text-pitch-black transition-colors">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M15 18l-6-6 6-6" />
             </svg>
         </button>
         <button id="drop-next" aria-label="Next"
-            class="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+            class="w-12 h-12 bg-stark-white rounded-full border border-stark-white/40 flex items-center justify-center hover:bg-stark-white hover:text-pitch-black transition-colors">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M9 18l6-6-6-6" />
             </svg>
@@ -147,7 +147,7 @@
 
 <!-- Spin the wheel -->
 <section id="spin"
-    class="relative bg-pitch-black text-stark-white py-section-gap border-t border-white/10 overflow-hidden">
+    class="relative bg-pitch-black text-stark-white py-section-gap border-t border-muted-steel overflow-hidden">
     <div class="text-center px-margin-mobile md:px-margin-desktop">
         <p class="font-mono text-label-caps text-on-surface-variant mb-4">FEELING LUCKY?</p>
         <h2 class="font-display uppercase text-headline-lg-mobile md:text-headline-lg">Spin The Wheel</h2>
@@ -156,20 +156,21 @@
         </p>
     </div>
 
-    <div class="relative mx-auto mt-14 w-[300px] h-[300px] md:w-[420px] md:h-[420px]">
+    <div
+        class="relative mx-auto mt-14 w-[min(450px,90vw)] h-[min(450px,90vw)] md:w-[min(630px,80vw)] md:h-[min(630px,80vw)]">
         <!-- Pointer -->
-        <svg class="absolute -top-5 left-1/2 -translate-x-1/2 z-20 drop-shadow-lg" width="34" height="42"
+        <svg class="absolute -top-8 left-1/2 -translate-x-1/2 z-20 drop-shadow-lg" width="51" height="63"
             viewBox="0 0 34 42">
-            <polygon points="2,2 32,2 17,40" fill="#7A0F0F" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+            <polygon points="2,2 32,2 17,40" fill="#273a56" stroke="#111827" stroke-width="3" stroke-linejoin="round" />
         </svg>
 
         <!-- Wheel -->
         <canvas id="wheel" class="w-full h-full rounded-full"
-            style="transition: transform 5s cubic-bezier(.12,.7,.1,1); box-shadow: 0 0 70px rgba(122,15,15,.55);"></canvas>
+            style="transition: transform 5s cubic-bezier(.12,.7,.1,1); box-shadow: 0 0 90px rgba(39,58,86,.25);"></canvas>
 
         <!-- Hub -->
         <button id="spin-btn"
-            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-20 h-20 md:w-24 md:h-24 rounded-full
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-28 h-28 md:w-36 md:h-36 rounded-full
                    bg-stark-white text-pitch-black border-4 border-pitch-black font-display uppercase text-button
                    hover:scale-105 transition-transform disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed">
             Spin
@@ -181,12 +182,12 @@
 </section>
 
 <!-- Marquee -->
-<section class="py-12 md:py-16 overflow-hidden bg-black border-t border-white/10" aria-hidden="true">
+<section class="py-12 md:py-16 overflow-hidden bg-pitch-black border-t border-muted-steel" aria-hidden="true">
     <div class="flex whitespace-nowrap">
         <div class="flex animate-marquee items-center">
             {% for i in "123456" %}
             <span
-                class="font-display font-black text-[120px] md:text-[180px] leading-none text-white/10 mx-8">HOODRANKED</span>
+                class="font-display font-black text-[120px] md:text-[180px] leading-none text-stark-white/10 mx-8">HOODRANKED</span>
             {% endfor %}
         </div>
     </div>
@@ -265,11 +266,11 @@
 
         // Canvas can't read Tailwind classes, so the tokens are mirrored here
         const STYLE = {
-            free_delivery: { bg: '#7A0F0F', fg: '#FFFFFF' },   // blood
-            five_off: { bg: '#FFFFFF', fg: '#000000' },
-            ten_off: { bg: '#FFFFFF', fg: '#000000' },
-            spin_again: { bg: '#000000', fg: '#FFFFFF' },
-            none: { bg: '#111111', fg: '#8e9192' },   // surface-gray / outline
+            free_delivery: { bg: '#273a56', fg: '#FFFFFF' },   // blood
+            five_off: { bg: '#E5E7EB', fg: '#111827' },
+            ten_off: { bg: '#FFFFFF', fg: '#111827' },
+            spin_again: { bg: '#111827', fg: '#FFFFFF' },
+            none: { bg: '#F3F4F6', fg: '#6B7280' },   // surface-gray / outline
         };
 
         function draw() {
@@ -292,7 +293,7 @@
                 ctx.closePath();
                 ctx.fillStyle = s.bg;
                 ctx.fill();
-                ctx.strokeStyle = 'rgba(255,255,255,.2)';
+                ctx.strokeStyle = 'rgba(39,58,86,.2)';
                 ctx.lineWidth = 2;
                 ctx.stroke();
 
@@ -314,7 +315,7 @@
 
             ctx.beginPath();
             ctx.arc(c, c, c - 3, 0, Math.PI * 2);
-            ctx.strokeStyle = '#fff';
+            ctx.strokeStyle = '#273a56';
             ctx.lineWidth = 4;
             ctx.stroke();
         }

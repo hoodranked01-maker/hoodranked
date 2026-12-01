@@ -1,9 +1,7 @@
 /* HOODRANKED floating widgets: music player + currency converter.
    Bespoke component CSS (vinyl spin, progress scrubber, currency tabs) —
    kept separate from style.css since it's only loaded on pages that use
-   the widgets. Colors are pulled from the same palette as the rest of the
-   site (surface-gray #111111, muted-steel #1F2937, outline #8e9192) so it
-   doesn't feel like a bolted-on third-party component. */
+   the widgets. */
 
 .hr-widget {
     position: fixed;
@@ -14,12 +12,12 @@
 }
 
 .hr-widget-inner {
-    background: #111111;
-    color: #ffffff;
+    background: #ffffff;
+    color: #111827;
     overflow: hidden;
     width: 272px;
-    border: 1px solid #1f2937;
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+    border: 1px solid #d1d5db;
+    box-shadow: 0 8px 40px rgba(15, 23, 42, 0.16);
     transition: width 0.3s ease;
 }
 
@@ -35,14 +33,14 @@
 }
 
 .hr-widget-pill:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(15, 23, 42, 0.05);
 }
 
 .pill-icon {
     width: 32px;
     height: 32px;
-    background: #ffffff;
-    color: #000000;
+    background: #273a56;
+    color: #ffffff;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -78,7 +76,7 @@
 
 .hr-widget-body-inner {
     padding: 0 16px 16px;
-    border-top: 1px solid #1f2937;
+    border-top: 1px solid #e5e7eb;
 }
 
 /* Music player */
@@ -141,7 +139,7 @@
 .track-artist {
     font-family: "JetBrains Mono", monospace;
     font-size: 10px;
-    color: #8e9192;
+    color: #6b7280;
     margin-top: 1px;
 }
 
@@ -152,13 +150,13 @@
 
 .progress-track {
     height: 2px;
-    background: #1f2937;
+    background: #d1d5db;
     border-radius: 4px;
 }
 
 .progress-fill {
     height: 100%;
-    background: #ffffff;
+    background: #273a56;
     border-radius: 4px;
     transition: width 0.5s linear;
     position: relative;
@@ -171,7 +169,7 @@
     top: -4px;
     width: 8px;
     height: 8px;
-    background: #ffffff;
+    background: #273a56;
     border-radius: 50%;
     opacity: 0;
     transition: opacity 0.2s;
@@ -186,7 +184,7 @@
     justify-content: space-between;
     font-family: "JetBrains Mono", monospace;
     font-size: 9px;
-    color: #8e9192;
+    color: #6b7280;
     margin-top: 3px;
 }
 
@@ -200,7 +198,7 @@
 .p-btn {
     background: none;
     border: none;
-    color: #8e9192;
+    color: #6b7280;
     cursor: pointer;
     width: 30px;
     height: 30px;
@@ -212,23 +210,23 @@
 }
 
 .p-btn:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
+    color: #273a56;
+    background: rgba(15, 23, 42, 0.06);
 }
 
 .p-btn.p-play {
     width: 38px;
     height: 38px;
-    background: #ffffff;
-    color: #000000;
+    background: #273a56;
+    color: #ffffff;
 }
 
 .p-btn.p-play:hover {
-    background: #e0e0e0;
+    background: #1e2c40;
 }
 
 .p-btn.p-active {
-    color: #ffffff;
+    color: #273a56;
 }
 
 .vol-row {
@@ -237,11 +235,11 @@
     gap: 8px;
     margin-top: 10px;
     padding-top: 10px;
-    border-top: 1px solid #1f2937;
+    border-top: 1px solid #e5e7eb;
 }
 
 .vol-row svg {
-    color: #8e9192;
+    color: #6b7280;
     flex-shrink: 0;
 }
 
@@ -250,7 +248,7 @@ input[type="range"] {
     flex: 1;
     height: 2px;
     border-radius: 4px;
-    background: #1f2937;
+    background: #d1d5db;
     cursor: pointer;
     outline: none;
 }
@@ -259,7 +257,7 @@ input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: 10px;
     height: 10px;
-    background: #ffffff;
+    background: #273a56;
     border-radius: 50%;
 }
 
@@ -273,7 +271,7 @@ input[type="range"]::-webkit-slider-thumb {
 .playing-bars span {
     display: block;
     width: 3px;
-    background: #ffffff;
+    background: #273a56;
     border-radius: 2px;
     animation: barAnim 0.8s ease infinite alternate;
 }
@@ -310,7 +308,7 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .cur-price-box {
-    background: #1a1a1a;
+    background: #f3f4f6;
     border-radius: 10px;
     padding: 12px;
     margin: 10px 0;
@@ -319,7 +317,7 @@ input[type="range"]::-webkit-slider-thumb {
 .cur-ngn-label {
     font-family: "JetBrains Mono", monospace;
     font-size: 10px;
-    color: #8e9192;
+    color: #6b7280;
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: 2px;
@@ -333,7 +331,7 @@ input[type="range"]::-webkit-slider-thumb {
 .cur-converted {
     font-family: "Bebas Neue", sans-serif;
     font-size: 17px;
-    color: #c4c7c8;
+    color: #4b5563;
     margin-top: 3px;
     min-height: 22px;
 }
@@ -341,7 +339,7 @@ input[type="range"]::-webkit-slider-thumb {
 .cur-rate {
     font-family: "JetBrains Mono", monospace;
     font-size: 9px;
-    color: #444748;
+    color: #6b7280;
     margin-top: 3px;
 }
 
@@ -352,23 +350,23 @@ input[type="range"]::-webkit-slider-thumb {
 
 .cur-tab {
     flex: 1;
-    border: 1px solid #1f2937;
+    border: 1px solid #d1d5db;
     border-radius: 8px;
     padding: 6px 2px;
     text-align: center;
     cursor: pointer;
     transition: all 0.2s;
-    background: #1a1a1a;
+    background: #ffffff;
 }
 
 .cur-tab:hover {
-    border-color: #444748;
+    border-color: #9ca3af;
 }
 
 .cur-tab.active {
-    background: #ffffff;
-    color: #000000;
-    border-color: #ffffff;
+    background: #273a56;
+    color: #ffffff;
+    border-color: #273a56;
 }
 
 .cur-tab .t-flag {
@@ -385,7 +383,7 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .cur-tab.active .t-code {
-    color: #000000;
+    color: #ffffff;
 }
 
 .cur-status {
@@ -398,7 +396,7 @@ input[type="range"]::-webkit-slider-thumb {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #444748;
+    background: #9ca3af;
     flex-shrink: 0;
 }
 
@@ -423,7 +421,7 @@ input[type="range"]::-webkit-slider-thumb {
     display: inline-block;
     width: 60px;
     height: 10px;
-    background: linear-gradient(90deg, #1f2937 25%, #2e2e2e 50%, #1f2937 75%);
+    background: linear-gradient(90deg, #e5e7eb 25%, #f9fafb 50%, #e5e7eb 75%);
     background-size: 200% 100%;
     animation: shimmerAnim 1.2s infinite;
     border-radius: 4px;

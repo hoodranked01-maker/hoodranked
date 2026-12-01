@@ -20,10 +20,24 @@ from django.template.loader import render_to_string
 from decimal import Decimal
 from .services.shipbubble import validate_address, fetch_rates, create_shipment
 from .coupons import get_valid_coupon, apply_coupon
+from waffle import flag_is_active
 
 logger = logging.getLogger(__name__)
 
 paystack = os.getenv('PAYSTACK_SECRET_KEY')
+SHIPBUBBLE_FLAG = "shipbubble_shipping"
+
+
+def get_flat_shipping_fee(state):
+    normalized_state = str(state or "").strip().casefold()
+    if normalized_state.endswith(" state"):
+        normalized_state = normalized_state[:-6].strip()
+
+    return {
+        "oyo": Decimal("4000"),
+        "lagos": Decimal("6000"),
+    }.get(normalized_state, Decimal("9000"))
+
 
 @require_POST
 @csrf_exempt
@@ -83,7 +97,12 @@ def process_checkout(request):
             calculated_subtotal += real_price * quantity
 
         service_fee = int(data.get('service_fee', 0))
-        shipping_fee = Decimal(str(data.get('shipping_fee', 0)))
+        shipbubble_enabled = flag_is_active(request, SHIPBUBBLE_FLAG)
+        shipping_fee = (
+            Decimal(str(data.get('shipping_fee', 0)))
+            if shipbubble_enabled
+            else get_flat_shipping_fee(data.get("state"))
+        )
 
         # ---------- COUPON (validated again on the server) ----------
         coupon = None
@@ -111,11 +130,23 @@ def process_checkout(request):
             postal_code=data.get('postal_code', ''),
             service_fee=service_fee,
             shipping_fee=shipping_fee,
-            shipping_courier=data.get("shipping_courier", ""),
-            shipbubble_request_token=data.get("request_token", ""),
-            shipbubble_service_code=data.get("service_code", ""),
-            shipbubble_courier_id=data.get("courier_id", ""),
-            receiver_address_code=data.get("receiver_address_code"),
+            shipping_courier=(
+                data.get("shipping_courier", "")
+                if shipbubble_enabled
+                else "Standard shipping"
+            ),
+            shipbubble_request_token=(
+                data.get("request_token", "") if shipbubble_enabled else ""
+            ),
+            shipbubble_service_code=(
+                data.get("service_code", "") if shipbubble_enabled else ""
+            ),
+            shipbubble_courier_id=(
+                data.get("courier_id", "") if shipbubble_enabled else ""
+            ),
+            receiver_address_code=(
+                data.get("receiver_address_code") if shipbubble_enabled else None
+            ),
             coupon=coupon,
             discount_amount=discount,
             total_price=total,
@@ -216,7 +247,11 @@ def payment_success(request):
                 request.session.modified = True
 
             # Create Shipbubble shipment
-            if order.shipbubble_request_token and order.shipbubble_service_code:
+            if (
+                flag_is_active(request, SHIPBUBBLE_FLAG)
+                and order.shipbubble_request_token
+                and order.shipbubble_service_code
+            ):
                 try:
                     shipment = create_shipment(
                         order.shipbubble_request_token,
@@ -236,10 +271,22 @@ def payment_success(request):
                 subject = f"Order Confirmed – #{order.order_id}"
                 from_email = settings.DEFAULT_FROM_EMAIL
                 to_email = [order.email]
+                order_items = list(order.items.select_related("product", "variant").all())
+                subtotal = sum(
+                    (item.subtotal for item in order_items),
+                    Decimal("0.00"),
+                )
+                site_url = request.build_absolute_uri("/")
+                tracking_page_url = request.build_absolute_uri(
+                    reverse("orders:track_order")
+                ) + f"?order_id={order.order_id}"
 
                 context = {
                     "order": order,
-                    "user": order.user if order.user_id else None,
+                    "order_items": order_items,
+                    "subtotal": subtotal,
+                    "site_url": site_url,
+                    "tracking_page_url": tracking_page_url,
                 }
 
                 text_content = render_to_string("account/email/order_confirmation.txt", context)
@@ -422,6 +469,22 @@ def get_shipping_rates(request):
             return JsonResponse({"error": "Missing required fields"}, status=400)
 
         full_address = f"{address}, {city}, {state}, Nigeria"
+        if not flag_is_active(request, SHIPBUBBLE_FLAG):
+            shipping_fee = get_flat_shipping_fee(state)
+            return JsonResponse({
+                "success": True,
+                "request_token": "",
+                "couriers": [{
+                    "courier_name": "Standard shipping",
+                    "service_code": "",
+                    "courier_id": "",
+                    "total": float(shipping_fee),
+                    "delivery_eta": "Flat-rate delivery",
+                }],
+                "receiver_address_code": None,
+                "formatted_address": full_address,
+            })
+
         validated = validate_address(full_name, email, phone, full_address)
         receiver_code = validated["address_code"]
 

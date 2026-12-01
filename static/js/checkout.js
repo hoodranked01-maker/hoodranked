@@ -271,7 +271,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="bg-pitch-black border border-muted-steel p-8 md:p-10 max-w-md w-full">
           <h2 class="font-display text-headline-md text-stark-white mb-4">Confirm Delivery Address</h2>
           <p class="font-body text-body-md text-on-surface-variant mb-6">
-            Shipbubble will deliver to this address:
+            Your order will be delivered to this address:
           </p>
           <div class="bg-surface-gray border border-muted-steel p-4 mb-8">
             <p class="font-body text-stark-white">${formattedAddress}</p>

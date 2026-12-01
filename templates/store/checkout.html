@@ -12,9 +12,9 @@
     form input[type="tel"],
     form textarea {
         width: 100%;
-        background: #1b1b1b;
+        background: #ffffff;
         border: 1px solid #1F2937;
-        color: #ffffff;
+        color: #000000;
         padding: 1rem 1.25rem;
         font-family: 'Montserrat', sans-serif;
         font-size: 16px;
@@ -217,7 +217,7 @@
                 const data = await res.json();
                 if (!res.ok || !data.valid) {
                     window.HR_COUPON = null;
-                    msg.className = 'font-mono text-[11px] mt-3 text-blood';
+                    msg.className = 'font-mono text-[11px] mt-3 ice-headline';
                     msg.textContent = data.error || 'Invalid code';
                 } else {
                     window.HR_COUPON = data;

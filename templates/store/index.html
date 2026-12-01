@@ -87,7 +87,7 @@
     </div>
 </div> -->
 
-<section class="relative h-[100svh] min-h-[600px] bg-black overflow-hidden">
+<section class="relative h-[100svh] min-h-[600px] bg-pitch-black overflow-hidden">
     <!-- Background video (poster shows while it loads or if it fails) -->
     <video autoplay loop muted playsinline preload="auto"
         class="absolute inset-0 w-full h-full object-cover opacity-80">
@@ -124,7 +124,7 @@
     </a>
 </section>
 
-<section class="relative bg-black text-white pt-28 pb-16 md:pt-36 overflow-hidden">
+<section class="relative bg-pitch-black text-stark-white pt-28 pb-16 md:pt-36 overflow-hidden">
     <!-- <h1 class="text-center font-display font-black uppercase text-4xl md:text-7xl tracking-wider mb-10 md:mb-14"
         style="text-shadow: 0 0 20px rgba(255,255,255,.55), 0 0 40px rgba(255,255,255,.25);">
         HOODRANKED
@@ -148,13 +148,13 @@
     <!-- Arrows -->
     <div class="flex items-center justify-center gap-6 mt-6">
         <button id="drop-prev" aria-label="Previous"
-            class="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+            class="w-12 h-12 text-black rounded-full border border-black/40 flex items-center justify-center hover:bg-blood hover:text-white transition-colors">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M15 18l-6-6 6-6" />
             </svg>
         </button>
         <button id="drop-next" aria-label="Next"
-            class="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+            class="w-12 h-12 text-black rounded-full border border-black/40 flex items-center justify-center hover:bg-blood hover:text-white transition-colors">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M9 18l6-6-6-6" />
             </svg>
@@ -272,16 +272,16 @@
 </section> -->
 
 {# ---------- Marquee ---------- #}
-<section class="py-section-gap overflow-hidden" aria-hidden="true">
+<!-- <section class="py-section-gap overflow-hidden" aria-hidden="true">
     <div class="flex whitespace-nowrap overflow-hidden">
         <div class="flex animate-marquee items-center">
             {% for i in "1234" %}
             <span
-                class="font-displaysec text-[160px] leading-none {% if forloop.counter|divisibleby:2 %}text-blood{% else %}text-outline-stroke{% endif %} mx-12">HOODRANKED</span>
+                class="font-displaysec text-[160px] leading-none {% if forloop.counter|divisibleby:2 %}ice-headline{% else %}text-outline-stroke{% endif %} mx-12">HOODRANKED</span>
             {% endfor %}
         </div>
     </div>
-</section>
+</section> -->
 
 {% endblock %}
 

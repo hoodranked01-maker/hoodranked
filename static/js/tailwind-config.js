@@ -6,14 +6,13 @@
     theme: {
       extend: {
         colors: {
-          outline: "#8e9192",
-          "stark-white": "#FFFFFF",
-          "pitch-black": "#000000",
-          "muted-steel": "#1F2937",
-          "surface-gray": "#111111",
-          "on-surface-variant": "#c4c7c8",
-          // blood: "#052F19",
-          blood: "#7A0F0F",
+          outline: "#6B7280",
+          "stark-white": "#000000",
+          "pitch-black": "#FFFFFF",
+          "muted-steel": "#D1D5DB",
+          "surface-gray": "#F3F4F6",
+          "on-surface-variant": "#4B5563",
+          blood: "#273a56",
         },
         borderRadius: {
           DEFAULT: "0px",

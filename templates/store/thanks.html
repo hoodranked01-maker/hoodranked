@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hood Ranked | Thank You & Back Soon</title>
-    <link rel="icon" href="{% static 'hrlogowhite.png' %}" type="image/png" />
+    <link rel="icon" href="{% static 'hrlogo.png' %}" type="image/png" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -17,16 +17,16 @@
         }
     </style>
 </head>
-<body class="bg-black text-white min-h-screen flex flex-col items-center justify-center text-center px-6 py-12">
+<body class="bg-white text-black min-h-screen flex flex-col items-center justify-center text-center px-6 py-12">
 
     <div class="max-w-3xl">
         <img src="{% static 'logo2.jpeg' %}" alt="Hood Ranked" class="w-32 md:w-48 mx-auto mb-8 opacity-90">
 
-        <h1 class="text-5xl md:text-7xl font-bebas tracking-wider mb-6 text-white">
+        <h1 class="text-5xl md:text-7xl font-bebas tracking-wider mb-6 text-black">
             HOOD RANKED
         </h1>
 
-        <h2 class="text-3xl md:text-5xl font-bold mb-8 text-white">
+        <h2 class="text-3xl md:text-5xl font-bold mb-8 text-black">
             Thank You for Riding With Us, We'll be back by March 4
         </h2>
 
@@ -36,7 +36,7 @@
 
         <p class="text-lg md:text-xl mb-12 opacity-90 leading-relaxed">
             {{ explanation }}<br><br>
-            <span class="font-semibold text-white">{{ when_back }}</span>
+            <span class="font-semibold text-black">{{ when_back }}</span>
         </p>
 
         {% if social_links %}
