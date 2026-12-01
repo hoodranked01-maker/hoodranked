@@ -214,22 +214,8 @@ body {
     }
 }
 
-/* Homepage hero: header floats transparently over the hero photo instead of
-   sitting above it. Opt-in via body.has-transparent-header so every other
-   page keeps the normal space-reserving sticky header. Specificity here
-   (body.class + [data-attr]) beats Tailwind's single-class .sticky/.top-0
-   utilities, so no !important needed. */
-/* Header text/icon color and background, controlled entirely here via
-   inheritance + these three rules — nothing in header.html sets its own
-   color or background.
-
-   1. Default (every page, unscrolled): transparent bg, black text/icons.
-      Reads fine against light pages (Shop/Info/Contact/etc.).
-   2. Homepage only (unscrolled): white text/icons instead, since it sits
-      over a dark hero photo rather than a light page. Also fixed-position
-      so the header floats over that photo instead of pushing it down.
-   3. Scrolled (every page): solid white bg + black text/icons. This always
-      wins regardless of which page-type rule applied above it. */
+/* Keep the fixed header's inherited text color readable over its white
+   inner surface on both ordinary pages and the homepage hero. */
 [data-site-header] {
     color: #000000;
     background-color: transparent;
@@ -245,7 +231,7 @@ body.has-no-transparent-header [data-site-header] {
 }
 
 body.has-transparent-header [data-site-header] {
-    color: #ffffff;
+    color: #000000;
     position: fixed;
     top: 0;
     left: 0;
