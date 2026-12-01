@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% load static %}
-{% load humanize %}
 
 {% block body_class %}has-transparent-header{% endblock %}
 {% block announcement_bar %}{% endblock %}
@@ -216,101 +215,41 @@
         </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-        <a href="" class="product-card group block border-l border-muted-steel pl-4 md:pl-0 md:border-0">
-            <div class="relative overflow-hidden bg-surface-gray mb-6">
-                <img src="{% static 'hrwomenblack.jpeg' %}" alt="Hoodranked Black Women Top Drop"
-                    class="product-card__img w-full h-full object-cover" loading="lazy">
-                <div class="absolute top-4 left-4">
-                    <span
-                        class="bg-pitch-black border border-stark-white text-stark-white font-mono text-[10px] px-3 py-1 uppercase">Limited
-                        Edition</span>
-                </div>
-            </div>
-            <div class="flex justify-between items-start">
-                <div>
-                    <h3 class="font-body text-body-md text-pitch-black mb-1 group-hover:underline underline-offset-4">
-                        Coming soon...</h3>
-                </div>
-                <span class="font-mono text-label-caps text-pitch-black">₦##,###.##</span>
-            </div>
-        </a>
+{% block content %}
 
-        <a href="" class="product-card group block border-l border-muted-steel pl-4 md:pl-0 md:border-0">
-            <div class="relative overflow-hidden bg-surface-gray mb-6">
-                <img src="{% static 'hrwomenblue.jpeg' %}" alt="Hoodranked Blue Women Top Drop"
-                    class="product-card__img w-full h-full object-cover" loading="lazy">
-                <div class="absolute top-4 left-4">
-                    <span
-                        class="bg-pitch-black border border-stark-white text-stark-white font-mono text-[10px] px-3 py-1 uppercase">Limited
-                        Edition</span>
-                </div>
-            </div>
-            <div class="flex justify-between items-start">
-                <div>
-                    <h3 class="font-body text-body-md text-pitch-black mb-1 group-hover:underline underline-offset-4">
-                        Coming soon...</h3>
-                </div>
-                <span class="font-mono text-label-caps text-pitch-black">₦##,###.##</span>
-            </div>
-        </a>
+<section
+    class="relative h-[100svh] min-h-[600px] bg-black overflow-hidden flex items-center justify-center text-center">
+    <!-- Background video -->
+    <video autoplay loop muted playsinline preload="auto"
+        class="absolute inset-0 w-full h-full object-cover opacity-50">
+        <source src="{% static 'silence-drop.mp4' %}" type="video/mp4">
+    </video>
 
-        <a href="" class="product-card group block border-l border-muted-steel pl-4 md:pl-0 md:border-0">
-            <div class="relative overflow-hidden bg-surface-gray mb-6">
-                <img src="{% static 'hrwomenpink.jpeg' %}" alt="Hoodranked Pink Women Top Drop"
-                    class="product-card__img w-full h-full object-cover" loading="lazy">
-                <div class="absolute top-4 left-4">
-                    <span
-                        class="bg-pitch-black border border-stark-white text-stark-white font-mono text-[10px] px-3 py-1 uppercase">Limited
-                        Edition</span>
-                </div>
-            </div>
-            <div class="flex justify-between items-start">
-                <div>
-                    <h3 class="font-body text-body-md text-pitch-black mb-1 group-hover:underline underline-offset-4">
-                        Coming soon...</h3>
-                </div>
-                <span class="font-mono text-label-caps text-pitch-black">₦##,###.##</span>
-            </div>
-        </a>
-    </div>
-</section> -->
+    <!-- Overlays -->
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70"></div>
 
-{# ---------- Brand spotlight ---------- #}
-<!-- <section class="relative py-section-gap bg-surface-gray">
-    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-        <div class="flex flex-col md:flex-row items-center gap-16">
+    <!-- Content -->
+    <div class="relative z-10 mt-16 px-6 max-w-2xl mx-auto">
 
-            <div class="w-full md:w-1/2 order-2 md:order-1">
-                <div class="border-l-2 border-stark-white pl-4 md:pl-12">
-                    <span class="font-mono text-label-caps text-outline block mb-4">THE ETHOS</span>
-                    <h2 class="font-display text-headline-md lg:text-headline-lg text-stark-white mb-8 leading-tight">
-                        AUTHENTICITY<br> IS THE HIGHEST<br> RANK
-                    </h2>
-                    <p class="font-body text-body-lg text-on-surface-variant mb-10 max-w-md leading-relaxed">
-                        HOODRANKED isn't just a label; it's a testament to the journey. Born in the streets, elevated by
-                        ambition. We define the intersection of urban grit and luxury precision.
-                    </p>
-                    <a href="{% url 'store:index' %}"
-                        class="inline-block font-body font-bold bg-stark-white text-pitch-black text-button uppercase tracking-widest px-10 py-4 hover:bg-outline transition-colors">
-                        The Story
-                    </a>
-                </div>
-            </div>
+        <h1 class="font-display font-black uppercase text-3xl md:text-6xl text-white leading-none mb-6">
+            We're Making<br>Things Better
+        </h1>
 
-            <div class="w-full md:w-1/2 order-1 md:order-2">
-                <div class="relative border border-muted-steel p-4">
-                    <img src="{% static 'hrthird.jpeg' %}" alt="HOODRANKED lifestyle"
-                        class="w-full grayscale hover:grayscale-0 transition-all duration-700" loading="lazy">
-                    <div
-                        class="absolute -bottom-8 -right-8 w-48 h-48 border-r border-b border-stark-white hidden md:block">
-                    </div>
-                </div>
-            </div>
+        <p class="font-body text-white/80 md:text-lg max-w-md mx-auto mb-10 leading-relaxed">
+            The site is temporarily locked while we improve the experience, fix issues, and prepare for the next drop.
+        </p>
 
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="https://instagram.com/hoodranked" target="_blank"
+                class="inline-block px-8 py-3 bg-white text-black font-body font-bold uppercase tracking-widest text-sm hover:bg-outline transition-colors">
+                Follow on Instagram
+            </a>
+            <a href="mailto:hello@hoodranked.com"
+                class="inline-block px-8 py-3 border border-white/40 text-white font-body font-bold uppercase tracking-widest text-sm hover:bg-white hover:text-black transition-colors">
+                Contact Us
+            </a>
         </div>
-    </div>
-</section> -->
 
 {# ---------- Marquee ---------- #}
 <!-- <section class="py-section-gap overflow-hidden" aria-hidden="true">

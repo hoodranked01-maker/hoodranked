@@ -11,8 +11,10 @@ class SiteLockMiddleware:
             # Always allow admin, static files, media, login etc.
             if (
                 request.path.startswith('/admin/')
-                or request.path.startswith(settings.STATIC_URL)
-                or request.path.startswith(settings.MEDIA_URL)
+                or any(
+                    prefix not in ('', '/') and request.path.startswith(prefix)
+                    for prefix in (settings.STATIC_URL, settings.MEDIA_URL)
+                )
                 or request.path.startswith('/accounts/')
             ):
                 return self.get_response(request)
