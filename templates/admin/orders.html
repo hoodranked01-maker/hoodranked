@@ -62,7 +62,7 @@
 <body class="bg-zinc-950 text-white min-h-screen">
 
     <!-- Top Nav -->
-    <nav class="bg-black border-b border-zinc-800 sticky top-0 z-50">
+    <nav class="bg-white border-b border-zinc-200 text-black sticky top-0 z-50">
         <div class="max-w-screen-2xl mx-auto px-6 md:px-8 py-5 flex items-center justify-between">
             <div class="flex items-center gap-6">
                 <a href="/admin/" class="font-bebas text-3xl tracking-wider">HOOD RANKED</a>
@@ -71,7 +71,7 @@
             </div>
 
             <div class="flex items-center gap-5 text-sm">
-                <a href="{% url 'admin_orders' %}" class="font-medium text-white border-b border-white pb-1">ORDERS</a>
+                <a href="{% url 'admin_orders' %}" class="font-medium text-black border-b border-black pb-1">ORDERS</a>
                 <a href="#" class="flex items-center gap-2 hover:text-amber-400 transition">
                     <i class="fas fa-plus"></i>
                     <span class="hidden md:inline">CREATE PRODUCT</span>
@@ -100,13 +100,13 @@
                 <select name="status"
                     class="bg-zinc-900 border border-zinc-700 rounded-xl px-5 py-3 focus:outline-none">
                     <option value="">All Status</option>
-                    <option value="pending" {% if request.GET.status == 'pending' %}selected{% endif %}>Pending</option>
-                    <option value="processing" {% if request.GET.status == 'processing' %}selected{% endif %}>Processing
+                    <option value="pending" {% if request.GET.status=='pending' %}selected{% endif %}>Pending</option>
+                    <option value="processing" {% if request.GET.status=='processing' %}selected{% endif %}>Processing
                     </option>
-                    <option value="shipped" {% if request.GET.status == 'shipped' %}selected{% endif %}>Shipped</option>
-                    <option value="delivered" {% if request.GET.status == 'delivered' %}selected{% endif %}>Delivered
+                    <option value="shipped" {% if request.GET.status=='shipped' %}selected{% endif %}>Shipped</option>
+                    <option value="delivered" {% if request.GET.status=='delivered' %}selected{% endif %}>Delivered
                     </option>
-                    <option value="cancelled" {% if request.GET.status == 'cancelled' %}selected{% endif %}>Cancelled
+                    <option value="cancelled" {% if request.GET.status=='cancelled' %}selected{% endif %}>Cancelled
                     </option>
                 </select>
 
@@ -128,7 +128,8 @@
                     class="accordion-header px-5 md:px-8 py-5 md:py-6 flex flex-col md:flex-row md:items-center justify-between cursor-pointer hover:bg-zinc-800/50 gap-4">
                     <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-8 flex-1">
                         <div>
-                            <span class="font-mono text-lg md:text-xl font-bold text-amber-400">{{ order.order_id }}</span>
+                            <span class="font-mono text-lg md:text-xl font-bold text-amber-400">{{ order.order_id
+                                }}</span>
                         </div>
                         <div>
                             <div class="font-medium">{{ order.name }}</div>
@@ -220,20 +221,24 @@
                             <p class="font-medium">{{ order.name }}</p>
                             <p class="text-sm">{{ order.email }}</p>
                             <p class="text-sm">{{ order.phone }}</p>
-                            <p class="text-sm mt-4 leading-relaxed">{{ order.address }}, {{ order.city }}, {{ order.state }} {{ order.postal_code }}</p>
+                            <p class="text-sm mt-4 leading-relaxed">{{ order.address }}, {{ order.city }}, {{
+                                order.state }} {{ order.postal_code }}</p>
                         </div>
 
                         <!-- Order Items -->
                         <div class="lg:col-span-2">
-                            <h3 class="uppercase text-xs tracking-widest text-zinc-500 mb-4">Items ({{ order.items.count }})</h3>
+                            <h3 class="uppercase text-xs tracking-widest text-zinc-500 mb-4">Items ({{ order.items.count
+                                }})</h3>
                             <div class="space-y-4">
                                 {% for item in order.items.all %}
                                 <div class="flex gap-4 bg-zinc-950 p-4 rounded-xl">
                                     <img class="w-16 h-16 bg-zinc-800 rounded-lg flex-shrink-0 object-cover"
-                                        src="{{ item.product.get_primary_image }}" alt="{{ item.product.name }}" loading="lazy">
+                                        src="{{ item.product.get_primary_image }}" alt="{{ item.product.name }}"
+                                        loading="lazy">
                                     <div class="flex-1 min-w-0">
                                         <p class="font-medium truncate">{{ item.product.name }}</p>
-                                        <p class="text-sm text-zinc-400">Size: {{ item.variant.size }} × {{ item.quantity }}</p>
+                                        <p class="text-sm text-zinc-400">Size: {{ item.variant.size }} × {{
+                                            item.quantity }}</p>
                                     </div>
                                     <div class="text-right font-medium whitespace-nowrap">
                                         ₦{{ item.price|floatformat:0 }}
