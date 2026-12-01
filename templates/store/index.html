@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% load static %}
-{% load humanize %}
 
 {% block body_class %}has-transparent-header{% endblock %}
 {% block announcement_bar %}{% endblock %}
@@ -221,39 +220,38 @@
 <section
     class="relative h-[100svh] min-h-[600px] bg-black overflow-hidden flex items-center justify-center text-center">
     <!-- Background video -->
-    <video autoplay loop muted playsinline preload="auto"
-        class="absolute inset-0 w-full h-full object-cover opacity-50">
-        <source src="{% static 'silence-drop.mp4' %}" type="video/mp4">
-    </video>
+<video autoplay loop muted playsinline preload="auto" class="absolute inset-0 w-full h-full object-cover opacity-50">
+    <source src="{% static 'silence-drop.mp4' %}" type="video/mp4">
+</video>
 
-    <!-- Overlays -->
-    <div class="absolute inset-0 bg-black/60"></div>
-    <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70"></div>
+<!-- Overlays -->
+<div class="absolute inset-0 bg-black/60"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70"></div>
 
-    <!-- Content -->
-    <div class="relative z-10 mt-16 px-6 max-w-2xl mx-auto">
+<!-- Content -->
+<div class="relative z-10 mt-16 px-6 max-w-2xl mx-auto">
 
-        <h1 class="font-display font-black uppercase text-3xl md:text-6xl text-white leading-none mb-6">
-            We're Making<br>Things Better
-        </h1>
+    <h1 class="font-display font-black uppercase text-3xl md:text-6xl text-white leading-none mb-6">
+        We're Making<br>Things Better
+    </h1>
 
-        <p class="font-body text-white/80 md:text-lg max-w-md mx-auto mb-10 leading-relaxed">
-            The site is temporarily locked while we improve the experience, fix issues, and prepare for the next drop.
-        </p>
+    <p class="font-body text-white/80 md:text-lg max-w-md mx-auto mb-10 leading-relaxed">
+        The site is temporarily locked while we improve the experience, fix issues, and prepare for the next drop.
+    </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="https://instagram.com/hoodranked" target="_blank"
-                class="inline-block px-8 py-3 bg-white text-black font-body font-bold uppercase tracking-widest text-sm hover:bg-outline transition-colors">
-                Follow on Instagram
-            </a>
-            <a href="mailto:hello@hoodranked.com"
-                class="inline-block px-8 py-3 border border-white/40 text-white font-body font-bold uppercase tracking-widest text-sm hover:bg-white hover:text-black transition-colors">
-                Contact Us
-            </a>
-        </div>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://instagram.com/hoodranked" target="_blank"
+            class="inline-block px-8 py-3 bg-white text-black font-body font-bold uppercase tracking-widest text-sm hover:bg-outline transition-colors">
+            Follow on Instagram
+        </a>
+        <a href="mailto:hello@hoodranked.com"
+            class="inline-block px-8 py-3 border border-white/40 text-white font-body font-bold uppercase tracking-widest text-sm hover:bg-white hover:text-black transition-colors">
+            Contact Us
+        </a>
+    </div>
 
-{# ---------- Marquee ---------- #}
-<!-- <section class="py-section-gap overflow-hidden" aria-hidden="true">
+    {# ---------- Marquee ---------- #}
+    <!-- <section class="py-section-gap overflow-hidden" aria-hidden="true">
     <div class="flex whitespace-nowrap overflow-hidden">
         <div class="flex animate-marquee items-center">
             {% for i in "1234" %}
@@ -264,203 +262,203 @@
     </div>
 </section> -->
 
-{% endblock %}
+    {% endblock %}
 
-{% block extra_scripts %}
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const popup = document.querySelector("[data-era-popup]");
-        if (!popup || popup.classList.contains("era-popup--locked")) return;
+    {% block extra_scripts %}
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const popup = document.querySelector("[data-era-popup]");
+            if (!popup || popup.classList.contains("era-popup--locked")) return;
 
-        if (sessionStorage.getItem("hoodranked_era_popup_seen")) {
-            popup.classList.add("is-dismissed");
-            return;
-        }
-
-        const closePopup = () => {
-            popup.classList.add("is-dismissed");
-            sessionStorage.setItem("hoodranked_era_popup_seen", "true");
-        };
-
-        popup.querySelectorAll("[data-era-popup-close]").forEach((element) => {
-            element.addEventListener("click", closePopup);
-        });
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && !popup.classList.contains("is-dismissed")) closePopup();
-        });
-    });
-</script>
-
-<script>
-    (function () {
-        const root = document.getElementById('drop-carousel');
-        const cards = Array.from(root.querySelectorAll('.drop-card'));
-        const n = cards.length;
-        let active = Math.floor(n / 2);   // start with a middle card centered
-
-        function render() {
-            const step = window.innerWidth < 768 ? 170 : 270;   // spacing between cards
-            cards.forEach((card, i) => {
-                let d = i - active;
-                if (d > n / 2) d -= n;          // wrap around for infinite loop
-                if (d < -n / 2) d += n;
-                const abs = Math.abs(d);
-                const scale = d === 0 ? 1.15 : 0.85;
-
-                card.style.transform =
-                    `translate(-50%, -50%) translateX(${d * step}px) scale(${scale})`;
-                card.style.opacity = abs > 3 ? 0 : (d === 0 ? 1 : 0.55);
-                card.style.zIndex = 10 - abs;
-                card.style.pointerEvents = abs > 3 ? 'none' : 'auto';
-                card.classList.toggle('is-active', d === 0);
-            });
-        }
-
-        const go = (dir) => { active = (active + dir + n) % n; render(); };
-
-        document.getElementById('drop-next').addEventListener('click', () => go(1));
-        document.getElementById('drop-prev').addEventListener('click', () => go(-1));
-
-        // Clicking a side card centers it; clicking the center card follows the link
-        cards.forEach((card, i) => {
-            card.addEventListener('click', (e) => {
-                if (i !== active) { e.preventDefault(); active = i; render(); }
-            });
-        });
-
-        // Keyboard
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight') go(1);
-            if (e.key === 'ArrowLeft') go(-1);
-        });
-
-        // Swipe
-        let startX = null;
-        root.addEventListener('touchstart', (e) => startX = e.touches[0].clientX, { passive: true });
-        root.addEventListener('touchend', (e) => {
-            if (startX === null) return;
-            const dx = e.changedTouches[0].clientX - startX;
-            if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
-            startX = null;
-        });
-
-        window.addEventListener('resize', render);
-        render();
-    })();
-</script>
-
-{{ wheel_prizes|json_script:"wheel-prizes" }}
-<script>
-    (function () {
-        const prizes = JSON.parse(document.getElementById('wheel-prizes').textContent);
-        const canvas = document.getElementById('wheel');
-        const btn = document.getElementById('spin-btn');
-        const result = document.getElementById('wheel-result');
-        const n = prizes.length;
-        const arc = 360 / n;
-        let rotation = 0;
-
-        // Canvas can't read Tailwind classes, so the tokens are mirrored here
-        const STYLE = {
-            free_delivery: { bg: '#273a56', fg: '#FFFFFF' },   // blood
-            five_off: { bg: '#E5E7EB', fg: '#111827' },
-            ten_off: { bg: '#FFFFFF', fg: '#111827' },
-            spin_again: { bg: '#111827', fg: '#FFFFFF' },
-            none: { bg: '#F3F4F6', fg: '#6B7280' },   // surface-gray / outline
-        };
-
-        function draw() {
-            const size = canvas.clientWidth;
-            const dpr = window.devicePixelRatio || 1;
-            canvas.width = canvas.height = size * dpr;
-            const ctx = canvas.getContext('2d');
-            ctx.scale(dpr, dpr);
-            const c = size / 2;
-            const fs = Math.round(size * 0.038);
-
-            prizes.forEach((p, i) => {
-                const s = STYLE[p.id] || STYLE.none;
-                const start = (i * arc - 90) * Math.PI / 180;
-                const end = ((i + 1) * arc - 90) * Math.PI / 180;
-
-                ctx.beginPath();
-                ctx.moveTo(c, c);
-                ctx.arc(c, c, c - 4, start, end);
-                ctx.closePath();
-                ctx.fillStyle = s.bg;
-                ctx.fill();
-                ctx.strokeStyle = 'rgba(39,58,86,.2)';
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                // Two-line label, reading outward from the hub
-                const lines = p.label.split(' ');
-                const lh = fs * 1.2;
-                ctx.save();
-                ctx.translate(c, c);
-                ctx.rotate((start + end) / 2);
-                ctx.textAlign = 'right';
-                ctx.textBaseline = 'middle';
-                ctx.fillStyle = s.fg;
-                ctx.font = `900 ${fs}px Orbitron, sans-serif`;
-                lines.forEach((line, k) => {
-                    ctx.fillText(line, c - 22, (k - (lines.length - 1) / 2) * lh);
-                });
-                ctx.restore();
-            });
-
-            ctx.beginPath();
-            ctx.arc(c, c, c - 3, 0, Math.PI * 2);
-            ctx.strokeStyle = '#273a56';
-            ctx.lineWidth = 4;
-            ctx.stroke();
-        }
-
-        function landOn(index) {
-            const jitter = (Math.random() - 0.5) * arc * 0.6;
-            const target = 360 - ((index + 0.5) * arc + jitter);
-            rotation = rotation - (rotation % 360) + 360 * 6 + target;
-            canvas.style.transform = `rotate(${rotation}deg)`;
-        }
-
-        btn.addEventListener('click', async () => {
-            btn.disabled = true;
-            result.textContent = '';
-
-            let data;
-            try {
-                const res = await fetch("{% url 'store:spin_wheel' %}", {
-                    method: 'POST',
-                    headers: { 'X-CSRFToken': '{{ csrf_token }}' },
-                });
-                data = await res.json();
-                if (!res.ok) {
-                    result.textContent = "You've already spun!";
-                    return;
-                }
-            } catch (e) {
-                result.textContent = 'Something went wrong. Try again.';
-                btn.disabled = false;
+            if (sessionStorage.getItem("hoodranked_era_popup_seen")) {
+                popup.classList.add("is-dismissed");
                 return;
             }
 
-            landOn(data.index);
+            const closePopup = () => {
+                popup.classList.add("is-dismissed");
+                sessionStorage.setItem("hoodranked_era_popup_seen", "true");
+            };
 
-            canvas.addEventListener('transitionend', function done(e) {
-                if (e.propertyName !== 'transform') return;
-                canvas.removeEventListener('transitionend', done);
-
-                if (window.gtag) gtag('event', 'wheel_spin', { prize: data.id });
-
-                if (data.id === 'none') result.textContent = 'No luck this time';
-                else if (data.id === 'spin_again') { result.textContent = 'Spin again!'; btn.disabled = false; }
-                else result.textContent = 'You won ' + data.label + (data.code ? ' · CODE: ' + data.code : '');
+            popup.querySelectorAll("[data-era-popup-close]").forEach((element) => {
+                element.addEventListener("click", closePopup);
+            });
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && !popup.classList.contains("is-dismissed")) closePopup();
             });
         });
+    </script>
 
-        // Canvas text needs Orbitron loaded before the first draw
-        document.fonts.load('900 16px Orbitron').then(draw, draw);
-        window.addEventListener('resize', draw);
-    })();
-</script>
-{% endblock %}
+    <script>
+        (function () {
+            const root = document.getElementById('drop-carousel');
+            const cards = Array.from(root.querySelectorAll('.drop-card'));
+            const n = cards.length;
+            let active = Math.floor(n / 2);   // start with a middle card centered
+
+            function render() {
+                const step = window.innerWidth < 768 ? 170 : 270;   // spacing between cards
+                cards.forEach((card, i) => {
+                    let d = i - active;
+                    if (d > n / 2) d -= n;          // wrap around for infinite loop
+                    if (d < -n / 2) d += n;
+                    const abs = Math.abs(d);
+                    const scale = d === 0 ? 1.15 : 0.85;
+
+                    card.style.transform =
+                        `translate(-50%, -50%) translateX(${d * step}px) scale(${scale})`;
+                    card.style.opacity = abs > 3 ? 0 : (d === 0 ? 1 : 0.55);
+                    card.style.zIndex = 10 - abs;
+                    card.style.pointerEvents = abs > 3 ? 'none' : 'auto';
+                    card.classList.toggle('is-active', d === 0);
+                });
+            }
+
+            const go = (dir) => { active = (active + dir + n) % n; render(); };
+
+            document.getElementById('drop-next').addEventListener('click', () => go(1));
+            document.getElementById('drop-prev').addEventListener('click', () => go(-1));
+
+            // Clicking a side card centers it; clicking the center card follows the link
+            cards.forEach((card, i) => {
+                card.addEventListener('click', (e) => {
+                    if (i !== active) { e.preventDefault(); active = i; render(); }
+                });
+            });
+
+            // Keyboard
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') go(1);
+                if (e.key === 'ArrowLeft') go(-1);
+            });
+
+            // Swipe
+            let startX = null;
+            root.addEventListener('touchstart', (e) => startX = e.touches[0].clientX, { passive: true });
+            root.addEventListener('touchend', (e) => {
+                if (startX === null) return;
+                const dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+                startX = null;
+            });
+
+            window.addEventListener('resize', render);
+            render();
+        })();
+    </script>
+
+    {{ wheel_prizes|json_script:"wheel-prizes" }}
+    <script>
+        (function () {
+            const prizes = JSON.parse(document.getElementById('wheel-prizes').textContent);
+            const canvas = document.getElementById('wheel');
+            const btn = document.getElementById('spin-btn');
+            const result = document.getElementById('wheel-result');
+            const n = prizes.length;
+            const arc = 360 / n;
+            let rotation = 0;
+
+            // Canvas can't read Tailwind classes, so the tokens are mirrored here
+            const STYLE = {
+                free_delivery: { bg: '#273a56', fg: '#FFFFFF' },   // blood
+                five_off: { bg: '#E5E7EB', fg: '#111827' },
+                ten_off: { bg: '#FFFFFF', fg: '#111827' },
+                spin_again: { bg: '#111827', fg: '#FFFFFF' },
+                none: { bg: '#F3F4F6', fg: '#6B7280' },   // surface-gray / outline
+            };
+
+            function draw() {
+                const size = canvas.clientWidth;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = canvas.height = size * dpr;
+                const ctx = canvas.getContext('2d');
+                ctx.scale(dpr, dpr);
+                const c = size / 2;
+                const fs = Math.round(size * 0.038);
+
+                prizes.forEach((p, i) => {
+                    const s = STYLE[p.id] || STYLE.none;
+                    const start = (i * arc - 90) * Math.PI / 180;
+                    const end = ((i + 1) * arc - 90) * Math.PI / 180;
+
+                    ctx.beginPath();
+                    ctx.moveTo(c, c);
+                    ctx.arc(c, c, c - 4, start, end);
+                    ctx.closePath();
+                    ctx.fillStyle = s.bg;
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(39,58,86,.2)';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    // Two-line label, reading outward from the hub
+                    const lines = p.label.split(' ');
+                    const lh = fs * 1.2;
+                    ctx.save();
+                    ctx.translate(c, c);
+                    ctx.rotate((start + end) / 2);
+                    ctx.textAlign = 'right';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = s.fg;
+                    ctx.font = `900 ${fs}px Orbitron, sans-serif`;
+                    lines.forEach((line, k) => {
+                        ctx.fillText(line, c - 22, (k - (lines.length - 1) / 2) * lh);
+                    });
+                    ctx.restore();
+                });
+
+                ctx.beginPath();
+                ctx.arc(c, c, c - 3, 0, Math.PI * 2);
+                ctx.strokeStyle = '#273a56';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+            }
+
+            function landOn(index) {
+                const jitter = (Math.random() - 0.5) * arc * 0.6;
+                const target = 360 - ((index + 0.5) * arc + jitter);
+                rotation = rotation - (rotation % 360) + 360 * 6 + target;
+                canvas.style.transform = `rotate(${rotation}deg)`;
+            }
+
+            btn.addEventListener('click', async () => {
+                btn.disabled = true;
+                result.textContent = '';
+
+                let data;
+                try {
+                    const res = await fetch("{% url 'store:spin_wheel' %}", {
+                        method: 'POST',
+                        headers: { 'X-CSRFToken': '{{ csrf_token }}' },
+                    });
+                    data = await res.json();
+                    if (!res.ok) {
+                        result.textContent = "You've already spun!";
+                        return;
+                    }
+                } catch (e) {
+                    result.textContent = 'Something went wrong. Try again.';
+                    btn.disabled = false;
+                    return;
+                }
+
+                landOn(data.index);
+
+                canvas.addEventListener('transitionend', function done(e) {
+                    if (e.propertyName !== 'transform') return;
+                    canvas.removeEventListener('transitionend', done);
+
+                    if (window.gtag) gtag('event', 'wheel_spin', { prize: data.id });
+
+                    if (data.id === 'none') result.textContent = 'No luck this time';
+                    else if (data.id === 'spin_again') { result.textContent = 'Spin again!'; btn.disabled = false; }
+                    else result.textContent = 'You won ' + data.label + (data.code ? ' · CODE: ' + data.code : '');
+                });
+            });
+
+            // Canvas text needs Orbitron loaded before the first draw
+            document.fonts.load('900 16px Orbitron').then(draw, draw);
+            window.addEventListener('resize', draw);
+        })();
+    </script>
+    {% endblock %}
