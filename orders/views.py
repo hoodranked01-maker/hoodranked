@@ -35,8 +35,8 @@ def get_flat_shipping_fee(state):
 
     return {
         "oyo": Decimal("4000"),
-        "lagos": Decimal("6000"),
-    }.get(normalized_state, Decimal("9000"))
+        "lagos": Decimal("9000"),
+    }.get(normalized_state, Decimal("15000"))
 
 
 @require_POST
