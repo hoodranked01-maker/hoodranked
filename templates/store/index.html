@@ -138,7 +138,7 @@
         <a href="{% url 'products:product_detail' product.slug %}" class="drop-card">
             <img src="{{ product.get_primary_image }}" alt="{{ product.name }}" draggable="false">
             <div class="drop-info">
-                <h3>{{ product.name }}</h3>
+                <h3 class="text-white">{{ product.name }}</h3>
                 <p>₦{{ product.price|floatformat:0|intcomma }}</p>
             </div>
         </a>
