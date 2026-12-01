@@ -122,8 +122,14 @@ hits different.{% endblock %}
                         <img src="{{ product.get_primary_image }}" alt="{{ product.name }}"
                             class="product-card__img w-full h-auto object-contain" loading="lazy">
                         {% if product.is_sold_out %}
-                        <div class="absolute bottom-3 right-3 bg-stark-white/90 rounded-full px-3 py-1 shadow-sm">
+                        <div class="absolute bottom-3 right-3 bg-stark-white rounded-lg px-3 py-1 shadow-sm">
                             <span class="font-body text-xs text-pitch-black">Sold out</span>
+                        </div>
+                        {% endif %}
+                        {% if product.is_preorder %}
+                        <div
+                            class="absolute top-0 md:top-3 left-0 md:left-3 inline-flex items-center bg-pitch-black border border-stark-white rounded-lg px-1 md:px-2.5 py-1 shadow-sm">
+                            <span class="font-body text-[8px] md:text-xs leading-none text-stark-white whitespace-nowrap">Pre-order</span>
                         </div>
                         {% endif %}
                     </div>
@@ -141,7 +147,7 @@ hits different.{% endblock %}
             <p class="font-body text-body-md text-outline">No available products right now — check back soon.</p>
         </div>
         {% endif %}
-
+    </div>
 </section>
 
 {% include 'partials/currency_widget.html' %}

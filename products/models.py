@@ -24,6 +24,7 @@ class Product(models.Model):
     price = models.DecimalField(max_digits=12, decimal_places=2, default=0.00)
     collection = models.ForeignKey(Collection, on_delete=models.SET_NULL, null=True, related_name='products')
     stock = models.PositiveIntegerField(default=0)
+    is_preorder = models.BooleanField(default=False)
     is_available = models.BooleanField(default=True)
     is_active = models.BooleanField(default=False)
     is_featured = models.BooleanField(default=False)

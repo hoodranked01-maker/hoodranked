@@ -101,17 +101,23 @@
     <!-- Content -->
     <div class="relative z-10 h-full flex items-end px-margin-mobile md:px-margin-desktop pb-16 md:pb-24">
         <div class="max-w-xl">
-            <p class="font-mono text-label-caps text-white/70 mb-3">COMING SOON</p>
+            <p class="font-mono text-label-caps text-white/70 mb-3">OUT NOW</p>
             <h2 class="font-display font-black uppercase text-4xl md:text-6xl text-white leading-none">
-                Silence Drop
+                In Silence Drop
             </h2>
             <p class="font-body text-white/80 mt-4 text-lg max-w-md">
-                New pieces. Better Service. Dropping soon.
+                New pieces. Better Service. <br>Out Now.
             </p>
-            <a href="{% url 'products:store' %}"
-                class="mt-6 inline-block px-8 py-3 bg-white text-black font-body font-bold uppercase tracking-widest text-sm hover:bg-outline transition-colors">
-                Browse Shop
-            </a>
+            <div class="flex flex-row gap-4">
+                <a href="{% url 'products:store' %}"
+                    class="mt-6 inline-block px-4 md:px-8 py-3 bg-white text-black font-body font-bold uppercase tracking-widest text-xs md:text-sm hover:bg-outline transition-colors">
+                    Browse Shop
+                </a>
+                <a href="#spin"
+                    class="mt-6 inline-block px-4 md:px-8 py-3 bg-black text-white font-body font-bold uppercase tracking-widest text-xs md:text-sm hover:bg-outline transition-colors">
+                    Spin the wheel
+                </a>
+            </div>
         </div>
     </div>
 
@@ -160,6 +166,41 @@
             </svg>
         </button>
     </div>
+</section>
+
+<section id="spin"
+    class="relative bg-pitch-black text-stark-white py-section-gap border-t border-muted-steel overflow-hidden">
+    <div class="text-center px-margin-mobile md:px-margin-desktop">
+        <p class="font-mono text-label-caps text-on-surface-variant mb-4">FEELING LUCKY?</p>
+        <h2 class="font-display uppercase text-headline-lg-mobile md:text-headline-lg">Spin The Wheel</h2>
+        <p class="font-body text-body-lg text-on-surface-variant mt-4 max-w-md mx-auto">
+            One spin on the house. Win free delivery or a discount on your next order.
+        </p>
+    </div>
+
+    <div
+        class="relative mx-auto mt-14 w-[min(450px,90vw)] h-[min(450px,90vw)] md:w-[min(630px,80vw)] md:h-[min(630px,80vw)]">
+        <!-- Pointer -->
+        <svg class="absolute -top-8 left-1/2 -translate-x-1/2 z-20 drop-shadow-lg" width="51" height="63"
+            viewBox="0 0 34 42">
+            <polygon points="2,2 32,2 17,40" fill="#273a56" stroke="#111827" stroke-width="3" stroke-linejoin="round" />
+        </svg>
+
+        <!-- Wheel -->
+        <canvas id="wheel" class="w-full h-full rounded-full"
+            style="transition: transform 5s cubic-bezier(.12,.7,.1,1); box-shadow: 0 0 90px rgba(39,58,86,.25);"></canvas>
+
+        <!-- Hub -->
+        <button id="spin-btn"
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-28 h-28 md:w-36 md:h-36 rounded-full
+                   bg-stark-white text-pitch-black border-4 border-pitch-black font-display uppercase text-button
+                   hover:scale-105 transition-transform disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed">
+            Spin
+        </button>
+    </div>
+
+    <p id="wheel-result"
+        class="text-center font-display uppercase text-headline-md mt-12 min-h-[40px] px-margin-mobile"></p>
 </section>
 
 <!-- <section class="py-section-gap px-margin-mobile md:px-margin-desktop mx-auto bg-stark-white">
@@ -365,6 +406,121 @@
 
         window.addEventListener('resize', render);
         render();
+    })();
+</script>
+
+{{ wheel_prizes|json_script:"wheel-prizes" }}
+<script>
+    (function () {
+        const prizes = JSON.parse(document.getElementById('wheel-prizes').textContent);
+        const canvas = document.getElementById('wheel');
+        const btn = document.getElementById('spin-btn');
+        const result = document.getElementById('wheel-result');
+        const n = prizes.length;
+        const arc = 360 / n;
+        let rotation = 0;
+
+        // Canvas can't read Tailwind classes, so the tokens are mirrored here
+        const STYLE = {
+            free_delivery: { bg: '#273a56', fg: '#FFFFFF' },   // blood
+            five_off: { bg: '#E5E7EB', fg: '#111827' },
+            ten_off: { bg: '#FFFFFF', fg: '#111827' },
+            spin_again: { bg: '#111827', fg: '#FFFFFF' },
+            none: { bg: '#F3F4F6', fg: '#6B7280' },   // surface-gray / outline
+        };
+
+        function draw() {
+            const size = canvas.clientWidth;
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = canvas.height = size * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            const c = size / 2;
+            const fs = Math.round(size * 0.038);
+
+            prizes.forEach((p, i) => {
+                const s = STYLE[p.id] || STYLE.none;
+                const start = (i * arc - 90) * Math.PI / 180;
+                const end = ((i + 1) * arc - 90) * Math.PI / 180;
+
+                ctx.beginPath();
+                ctx.moveTo(c, c);
+                ctx.arc(c, c, c - 4, start, end);
+                ctx.closePath();
+                ctx.fillStyle = s.bg;
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(39,58,86,.2)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Two-line label, reading outward from the hub
+                const lines = p.label.split(' ');
+                const lh = fs * 1.2;
+                ctx.save();
+                ctx.translate(c, c);
+                ctx.rotate((start + end) / 2);
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = s.fg;
+                ctx.font = `900 ${fs}px Orbitron, sans-serif`;
+                lines.forEach((line, k) => {
+                    ctx.fillText(line, c - 22, (k - (lines.length - 1) / 2) * lh);
+                });
+                ctx.restore();
+            });
+
+            ctx.beginPath();
+            ctx.arc(c, c, c - 3, 0, Math.PI * 2);
+            ctx.strokeStyle = '#273a56';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+        }
+
+        function landOn(index) {
+            const jitter = (Math.random() - 0.5) * arc * 0.6;
+            const target = 360 - ((index + 0.5) * arc + jitter);
+            rotation = rotation - (rotation % 360) + 360 * 6 + target;
+            canvas.style.transform = `rotate(${rotation}deg)`;
+        }
+
+        btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            result.textContent = '';
+
+            let data;
+            try {
+                const res = await fetch("{% url 'store:spin_wheel' %}", {
+                    method: 'POST',
+                    headers: { 'X-CSRFToken': '{{ csrf_token }}' },
+                });
+                data = await res.json();
+                if (!res.ok) {
+                    result.textContent = "You've already spun!";
+                    return;
+                }
+            } catch (e) {
+                result.textContent = 'Something went wrong. Try again.';
+                btn.disabled = false;
+                return;
+            }
+
+            landOn(data.index);
+
+            canvas.addEventListener('transitionend', function done(e) {
+                if (e.propertyName !== 'transform') return;
+                canvas.removeEventListener('transitionend', done);
+
+                if (window.gtag) gtag('event', 'wheel_spin', { prize: data.id });
+
+                if (data.id === 'none') result.textContent = 'No luck this time';
+                else if (data.id === 'spin_again') { result.textContent = 'Spin again!'; btn.disabled = false; }
+                else result.textContent = 'You won ' + data.label + (data.code ? ' · CODE: ' + data.code : '');
+            });
+        });
+
+        // Canvas text needs Orbitron loaded before the first draw
+        document.fonts.load('900 16px Orbitron').then(draw, draw);
+        window.addEventListener('resize', draw);
     })();
 </script>
 {% endblock %}
