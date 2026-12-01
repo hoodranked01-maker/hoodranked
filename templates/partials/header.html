@@ -6,11 +6,11 @@
         {# Desktop nav #}
         <nav class="hidden md:flex items-center gap-8 text-black">
             <a href="{% url 'products:store' %}"
-                class="font-display font-bold text-[13px] tracking-widest uppercase opacity-80 hover:opacity-100 transition-opacity">
+                class="font-display font-bold text-stark-white text-[13px] tracking-widest uppercase opacity-80 hover:opacity-100 transition-opacity">
                 Shop
             </a>
             <a href="{% url 'store:contact' %}"
-                class="font-display font-bold text-[13px] tracking-widest uppercase opacity-80 hover:opacity-100 transition-opacity">
+                class="font-display font-bold text-stark-white text-[13px] tracking-widest uppercase opacity-80 hover:opacity-100 transition-opacity">
                 Info
             </a>
         </nav>
@@ -18,7 +18,8 @@
         <a href="{% url 'store:index' %}" class="flex-shrink-0 md:absolute md:left-1/2 md:-translate-x-1/2 text-black">
             <span class="font-display font-black text-xl md:text-2xl tracking-wider uppercase">
                 HOODRANKED
-            </span>
+            </span> -->
+            <img src="{% static 'hrlogo.png' %}" class="w-12 h-12 md:w-16 md:h-16" alt="HOODRANKED">
         </a>
 
         {# Right side: currency badge + cart #}
@@ -43,7 +44,7 @@
                 class="md:hidden relative w-6 h-6 text-pitch-black" data-mobile-menu-toggle>
                 <span class="material-symbols-outlined absolute inset-0 transition-all duration-300"
                     data-menu-icon-open>menu</span>
-                <span class="material-symbols-outlined absolute inset-0 opacity-0 scale-75 transition-all duration-300"
+                <span class="material-symbols-outlined text-stark-white absolute inset-0 opacity-0 scale-75 transition-all duration-300"
                     data-menu-icon-close>close</span>
             </button>
         </div>
@@ -80,7 +81,7 @@
             {% endif %}
         </div>
         <div class="mt-auto px-margin-mobile pb-10 pt-12 border-t border-blood/40">
-            <span class="font-mono text-[10px] tracking-widest text-blood uppercase">NGN &middot; Nigeria</span>
+            <span class="font-mono text-[10px] tracking-widest text-black uppercase">NGN &middot; Nigeria</span>
         </div>
     </nav>
 </header>

@@ -18,16 +18,16 @@ hits different.{% endblock %}
 {% block announcement_bar %}{% endblock %}
 {% block content %}
 
-<section class="bg-stark-white py-20 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<section class="bg-pitch-black mt-8 py-20 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
 
     <div class="flex justify-between items-center pb-6 border-b border-muted-steel mb-8">
         <button type="button" id="filter-toggle"
-            class="flex items-center gap-2 font-body font-bold text-button uppercase tracking-widest text-pitch-black hover:text-outline transition-colors">
+            class="flex items-center gap-2 font-body font-bold text-button uppercase tracking-widest text-stark-white hover:text-outline transition-colors">
             <span>Filter</span>
             <span class="material-symbols-outlined text-lg">tune</span>
         </button>
         <button type="button" id="sort-toggle"
-            class="flex items-center gap-2 font-body font-bold text-button uppercase tracking-widest text-pitch-black hover:text-outline transition-colors">
+            class="flex items-center gap-2 font-body font-bold text-button uppercase tracking-widest text-stark-white hover:text-outline transition-colors">
             <span>Sort by</span>
             <span class="material-symbols-outlined text-lg">sort</span>
         </button>
@@ -104,7 +104,6 @@ hits different.{% endblock %}
     <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
         <!-- 1. JavaScript will instantly inject skeletons here on load -->
     </div>
-    {% cache 900 store_grid_block current_filters.collection current_filters.min_price current_filters.max_price current_filters.q current_filters.sort %}
     {% if products %}
     {% flag 'enable_skeleton_load' %}
     <script src="{% static 'js/skeleton.js' %}"></script>
@@ -123,15 +122,21 @@ hits different.{% endblock %}
                         <img src="{{ product.get_primary_image }}" alt="{{ product.name }}"
                             class="product-card__img w-full h-auto object-contain" loading="lazy">
                         {% if product.is_sold_out %}
-                        <div class="absolute bottom-3 right-3 bg-stark-white/90 rounded-full px-3 py-1 shadow-sm">
+                        <div class="absolute bottom-3 right-3 bg-stark-white rounded-lg px-3 py-1 shadow-sm">
                             <span class="font-body text-xs text-pitch-black">Sold out</span>
+                        </div>
+                        {% endif %}
+                        {% if product.is_preorder %}
+                        <div
+                            class="absolute top-0 md:top-3 left-0 md:left-3 inline-flex items-center bg-pitch-black border border-stark-white rounded-lg px-1 md:px-2.5 py-1 shadow-sm">
+                            <span class="font-body text-[8px] md:text-xs leading-none text-stark-white whitespace-nowrap">Pre-order</span>
                         </div>
                         {% endif %}
                     </div>
                     <div class="py-4 px-1">
                         <h3
-                            class="font-display text-body-md text-pitch-black mb-1 group-hover:underline underline-offset-4"> {{ product.name }}</h3>
-                        <p class="font-display text-label-caps text-outline" data-ngn-price="{{ product.price }}">₦{{ product.price|intcomma }}</p>
+                            class="font-display text-body-md text-stark-white mb-1 group-hover:underline underline-offset-4"> {{ product.name }}</h3>
+                        <p class="font-display text-label-caps text-stark-white/70" data-ngn-price="{{ product.price }}">₦{{ product.price|intcomma }}</p>
                     </div>
                     {% if product.is_sold_out %}
             </div>{% else %}</a>{% endif %}
@@ -142,8 +147,7 @@ hits different.{% endblock %}
             <p class="font-body text-body-md text-outline">No available products right now — check back soon.</p>
         </div>
         {% endif %}
-    {% endcache %}
-
+    </div>
 </section>
 
 {% include 'partials/currency_widget.html' %}

@@ -1,106 +1,230 @@
-{% load i18n %}
+{% load humanize %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Confirmed – #{{ order.order_id }}</title>
+    <title>Order confirmed — #{{ order.order_id }}</title>
 </head>
 
-<body
-    style="margin:0; padding:0; background-color:#f4f4f4; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-
-    <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f4; padding: 40px 20px;">
+<body style="margin:0; padding:0; background-color:#f3f4f6; color:#111827; font-family:Arial, Helvetica, sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+        style="background-color:#f3f4f6; padding:32px 12px;">
         <tr>
             <td align="center">
-                <table width="100%" cellpadding="0" cellspacing="0"
-                    style="max-width: 560px; background-color:#ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
-
-                    <!-- Header / Logo -->
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+                    style="max-width:640px; background-color:#ffffff; border:1px solid #d1d5db;">
                     <tr>
-                        <td style="background-color:#111111; padding: 28px 40px; text-align: center;">
-                            <!-- Replace with your real logo URL -->
-                            <img src="https://res.cloudinary.com/obbjidbk/image/upload/v1786386431/static/hr2.420329695751.png"
-                                alt="Hood Ranked" width="160"
-                                style="display:block; margin:0 auto; max-width:160px; height:auto; border:0;">
-                        </td>
-                    </tr>
-
-                    <!-- Success banner -->
-                    <tr>
-                        <td style="background-color:#16a34a; padding: 14px 40px; text-align: center;">
-                            <p style="margin:0; color:#ffffff; font-size:15px; font-weight:600;">
-                                ✓ Payment Successful – Order Confirmed
+                        <td style="padding:28px 32px; border-bottom:1px solid #e5e7eb;">
+                            <a href="{{ site_url }}"
+                                style="color:#273a56; font-size:22px; font-weight:800; letter-spacing:2px; text-decoration:none;">
+                                HOODRANKED
+                            </a>
+                            <p
+                                style="margin:8px 0 0; color:#6b7280; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">
+                                Order confirmation
                             </p>
                         </td>
                     </tr>
 
-                    <!-- Body -->
                     <tr>
-                        <td style="padding: 40px 40px 32px;">
-                            <h2 style="margin:0 0 8px; color:#111111; font-size:22px; font-weight:700;">
-                                Thank you for your order!
-                            </h2>
-
-                            <p style="margin:0 0 28px; color:#555555; font-size:15px; line-height:1.6;">
-                                Hi{% if user %} {{ user.get_full_name|default:user.email }}{% endif %},<br>
-                                We’ve received your payment and your order is now being processed.
+                        <td style="padding:32px 32px 12px;">
+                            <p
+                                style="display:inline-block; margin:0 0 16px; padding:7px 10px; background-color:#eef2f7; color:#273a56; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase;">
+                                Payment {{ order.get_payment_status_display }}
                             </p>
+                            <h1 style="margin:0 0 12px; color:#111827; font-size:26px; line-height:1.2;">
+                                Thank you for your order, {{ order.name|default:"there" }}.
+                            </h1>
+                            <p style="margin:0; color:#4b5563; font-size:15px; line-height:1.6;">
+                                Your order is confirmed and is being prepared. Keep this email for your records.
+                            </p>
+                        </td>
+                    </tr>
 
-                            <!-- Order summary card -->
-                            <table width="100%" cellpadding="0" cellspacing="0"
-                                style="background-color:#f8f8f8; border-radius:10px; margin-bottom:28px;">
+                    <tr>
+                        <td style="padding:20px 32px 28px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+                                style="background-color:#f8fafc; border:1px solid #e5e7eb;">
                                 <tr>
-                                    <td style="padding: 20px 24px;">
+                                    <td style="padding:16px;">
                                         <p
-                                            style="margin:0 0 6px; color:#888888; font-size:13px; text-transform:uppercase; letter-spacing:0.5px;">
-                                            Order ID
+                                            style="margin:0 0 5px; color:#6b7280; font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;">
+                                            Order number
                                         </p>
-                                        <p style="margin:0 0 16px; color:#111111; font-size:18px; font-weight:700;">
+                                        <p style="margin:0 0 16px; color:#111827; font-size:18px; font-weight:700;">
                                             #{{ order.order_id }}
                                         </p>
-
                                         <p
-                                            style="margin:0 0 6px; color:#888888; font-size:13px; text-transform:uppercase; letter-spacing:0.5px;">
-                                            Total Paid
+                                            style="margin:0 0 5px; color:#6b7280; font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;">
+                                            Placed
                                         </p>
-                                        <p style="margin:0; color:#111111; font-size:18px; font-weight:700;">
-                                            ₦{{ order.total_price }}
+                                        <p style="margin:0; color:#111827; font-size:14px;">
+                                            {{ order.created_at|date:"d M Y, H:i" }}
                                         </p>
                                     </td>
                                 </tr>
                             </table>
-
-                            <p style="margin:0 0 8px; color:#444444; font-size:15px; line-height:1.6;">
-                                We’ll start processing your order shortly. You’ll receive another email when it ships.
-                            </p>
-
-                            <p style="margin:0; color:#888888; font-size:13px;">
-                                If you have any questions, just reply to this email.
-                            </p>
                         </td>
                     </tr>
 
-                    <!-- Footer -->
                     <tr>
-                        <td
-                            style="padding: 24px 40px; background-color:#fafafa; border-top:1px solid #eeeeee; text-align:center;">
-                            <p style="margin:0 0 6px; color:#999999; font-size:12px;">
-                                © {% now "Y" %} Hood Ranked
-                            </p>
-                            <p style="margin:0; color:#999999; font-size:12px;">
-                                <a href="https://www.hoodranked.com"
-                                    style="color:#666666; text-decoration:none;">hoodranked.com</a>
-                            </p>
+                        <td style="padding:0 32px 28px;">
+                            <h2
+                                style="margin:0 0 12px; color:#273a56; font-size:14px; letter-spacing:1.5px; text-transform:uppercase;">
+                                Items ordered
+                            </h2>
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                                {% for item in order_items %}
+                                <tr>
+                                    <td
+                                        style="padding:14px 0; border-top:1px solid #e5e7eb; color:#111827; font-size:14px;">
+                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td style="padding-right:12px; vertical-align:top;">
+                                                    <strong>{{ item.product.name|default:"Product" }}</strong><br>
+                                                    <span style="color:#6b7280; font-size:12px;">
+                                                        Size {{ item.variant.size|default:"—" }} ·
+                                                        {{ item.quantity }} × ₦{{ item.price|floatformat:0|intcomma }}
+                                                    </span>
+                                                </td>
+                                                <td align="right"
+                                                    style="white-space:nowrap; vertical-align:top; font-weight:700;">
+                                                    ₦{{ item.subtotal|floatformat:0|intcomma }}
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td style="padding:14px 0; border-top:1px solid #e5e7eb; color:#6b7280;">
+                                        No items were found for this order.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </table>
                         </td>
                     </tr>
 
+                    <tr>
+                        <td style="padding:0 32px 28px;">
+                            <h2
+                                style="margin:0 0 12px; color:#273a56; font-size:14px; letter-spacing:1.5px; text-transform:uppercase;">
+                                Payment summary
+                            </h2>
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+                                style="border-top:1px solid #e5e7eb;">
+                                <tr>
+                                    <td style="padding:10px 0; color:#4b5563; font-size:14px;">Items subtotal</td>
+                                    <td align="right" style="padding:10px 0; color:#111827; font-size:14px;">
+                                        ₦{{ subtotal|floatformat:0|intcomma }}
+                                    </td>
+                                </tr>
+                                {% if order.discount_amount and order.discount_amount > 0 %}
+                                <tr>
+                                    <td style="padding:8px 0; color:#4b5563; font-size:14px;">
+                                        Discount{% if order.coupon %} ({{ order.coupon.code }}){% endif %}
+                                    </td>
+                                    <td align="right" style="padding:8px 0; color:#111827; font-size:14px;">
+                                        −₦{{ order.discount_amount|floatformat:0|intcomma }}
+                                    </td>
+                                </tr>
+                                {% endif %}
+                                <tr>
+                                    <td style="padding:8px 0; color:#4b5563; font-size:14px;">Service fee</td>
+                                    <td align="right" style="padding:8px 0; color:#111827; font-size:14px;">
+                                        ₦{{ order.service_fee|intcomma }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:8px 0; color:#4b5563; font-size:14px;">
+                                        Shipping{% if order.shipping_courier %} ({{ order.shipping_courier }}){% endif %}
+                                    </td>
+                                    <td align="right" style="padding:8px 0; color:#111827; font-size:14px;">
+                                        {% if order.coupon and order.coupon.kind == "free_delivery" %}FREE{% else %}₦{{ order.shipping_fee|default:0|floatformat:0|intcomma }}{% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="padding:14px 0 0; border-top:1px solid #d1d5db; color:#111827; font-size:15px; font-weight:700;">
+                                        Total paid
+                                    </td>
+                                    <td align="right"
+                                        style="padding:14px 0 0; border-top:1px solid #d1d5db; color:#273a56; font-size:18px; font-weight:700;">
+                                        ₦{{ order.total_price|floatformat:0|intcomma }}
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding:0 32px 28px;">
+                            <h2
+                                style="margin:0 0 12px; color:#273a56; font-size:14px; letter-spacing:1.5px; text-transform:uppercase;">
+                                Delivery details
+                            </h2>
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+                                style="background-color:#f8fafc; border:1px solid #e5e7eb;">
+                                <tr>
+                                    <td style="padding:16px; color:#111827; font-size:14px; line-height:1.7;">
+                                        <strong>{{ order.name|default:"Customer" }}</strong><br>{{ order.address }}{% if order.city %}, {{ order.city }}{% endif %}{% if order.state %}, {{ order.state }}{% endif %}{% if order.postal_code %} {{ order.postal_code }}{% endif %}<br> {{ order.email }}{% if order.phone %}<br>{{ order.phone }}{% endif %}
+                                    </td>
+                                </tr>
+                            </table>
+                            <p style="margin:12px 0 0; color:#4b5563; font-size:13px; line-height:1.6;">
+                                Courier: <strong style="color:#111827;">{{ order.shipping_courier|default:"Standard shipping" }}</strong><br>
+                                Order status: <strong style="color:#111827;">{{ order.get_status_display }}</strong>
+                            </p>
+                            {% if order.tracking_code %}
+                            <p style="margin:8px 0 0; color:#4b5563; font-size:13px;">
+                                Tracking code: <strong style="color:#111827;">{{ order.tracking_code }}</strong>
+                            </p>
+                            {% endif %}
+                            {% if order.tracking_url %}
+                            <p style="margin:14px 0 0;">
+                                <a href="{{ order.tracking_url }}"
+                                    style="display:inline-block; padding:12px 18px; background-color:#273a56; color:#ffffff; font-size:12px; font-weight:700; letter-spacing:1px; text-decoration:none; text-transform:uppercase;">
+                                    Track shipment
+                                </a>
+                            </p>
+                            {% else %}
+                            <p style="margin:12px 0 0; color:#6b7280; font-size:13px; line-height:1.6;">
+                                Tracking information will be shared once your order ships.
+                            </p>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="center" style="padding:0 32px 32px;">
+                            <a href="{{ tracking_page_url }}"
+                                style="color:#273a56; font-size:13px; font-weight:700; text-decoration:underline;">
+                                View order status
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="center"
+                            style="padding:22px 32px; background-color:#f8fafc; border-top:1px solid #e5e7eb;">
+                            <p style="margin:0 0 8px; color:#4b5563; font-size:13px; line-height:1.6;">
+                                Need help? Reply to this email or contact
+                                <a href="mailto:hoodranked2@gmail.com"
+                                    style="color:#273a56; font-weight:700; text-decoration:none;">hoodranked2@gmail.com</a>.
+                            </p>
+                            <p style="margin:0; color:#6b7280; font-size:11px;">
+                                © {% now "Y" %} HOODRANKED ·
+                                <a href="{{ site_url }}" style="color:#6b7280; text-decoration:none;">hoodranked.com</a>
+                            </p>
+                        </td>
+                    </tr>
                 </table>
             </td>
         </tr>
     </table>
-
 </body>
 
 </html>

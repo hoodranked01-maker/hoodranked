@@ -1,12 +1,42 @@
-Hi{% if user %} {{ user.get_full_name|default:user.email }}{% endif %},
+{% load humanize %}
 
-Thank you for your order!
+HOODRANKED — ORDER CONFIRMATION
 
-Order ID: #{{ order.order_id }}
-Total Paid: ₦{{ order.total_price }}
+Thank you for your order, {{ order.name|default:"there" }}.
+Your payment is {{ order.get_payment_status_display|lower }} and your order is being processed.
 
-We’ve received your payment and your order is now being processed.
-You’ll receive another email when it ships.
+ORDER DETAILS
+Order number: #{{ order.order_id }}
+Placed: {{ order.created_at|date:"d M Y, H:i" }}
+Payment status: {{ order.get_payment_status_display }}
+Payment reference: {{ order.reference }}
+Order status: {{ order.get_status_display }}
 
-– Hood Ranked
+ITEMS
+{% for item in order_items %}- {{ item.product.name|default:"Product" }} — Size {{ item.variant.size|default:"—" }}
+  {{ item.quantity }} × ₦{{ item.price|floatformat:0|intcomma }} = ₦{{ item.subtotal|floatformat:0|intcomma }}
+{% empty %}- No items were found for this order.
+{% endfor %}
+
+PAYMENT SUMMARY
+Items subtotal: ₦{{ subtotal|floatformat:0|intcomma }}
+{% if order.discount_amount and order.discount_amount > 0 %}Discount{% if order.coupon %} ({{ order.coupon.code }}){% endif %}: −₦{{ order.discount_amount|floatformat:0|intcomma }}{% endif %}
+Service fee: ₦{{ order.service_fee|intcomma }}
+Shipping{% if order.shipping_courier %} ({{ order.shipping_courier }}){% endif %}: {% if order.coupon and order.coupon.kind == "free_delivery" %}FREE{% else %}₦{{ order.shipping_fee|default:0|floatformat:0|intcomma }}{% endif %}
+Total paid: ₦{{ order.total_price|floatformat:0|intcomma }}
+
+DELIVERY DETAILS
+{{ order.name|default:"Customer" }}
+{{ order.address }}{% if order.city %}, {{ order.city }}{% endif %}{% if order.state %}, {{ order.state }}{% endif %}{% if order.postal_code %} {{ order.postal_code }}{% endif %}
+Email: {{ order.email }}
+{% if order.phone %}Phone: {{ order.phone }} {% endif %}
+Courier: {{ order.shipping_courier|default:"Standard shipping" }}
+{% if order.tracking_code %}Tracking code: {{ order.tracking_code }}{% endif %}
+{% if order.tracking_url %}Track shipment: {{ order.tracking_url }}{% else %}Tracking information will be shared once your order ships.{% endif %}
+
+View your order status: {{ tracking_page_url }}
+
+Need help? Reply to this email or contact hoodranked2@gmail.com.
 https://www.hoodranked.com
+
+© {% now "Y" %} HOODRANKED
