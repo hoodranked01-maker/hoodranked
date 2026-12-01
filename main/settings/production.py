@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DEBUG = False
+DEBUG = True
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
 
 ALLOWED_HOSTS = ['hoodranked.store', 'www.hoodranked.store', 'hoodranked.onrender.com', 'hoodranked.com', 'www.hoodranked.com', '*.ngrok-free.dev', 'devoted-olva-digicrafts-54661615.apps.mistral.run']
