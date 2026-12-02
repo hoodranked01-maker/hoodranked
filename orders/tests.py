@@ -1,14 +1,54 @@
+import csv
+import io
 import json
 from datetime import datetime, timezone
 from decimal import Decimal
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
+from django.contrib import admin
 from django.contrib.auth.models import AnonymousUser
 from django.test import RequestFactory, SimpleTestCase
 from django.template.loader import render_to_string
 
+from orders.admin import OrderAdmin
+from orders.models import Order
 from orders.views import get_shipping_rates, process_checkout
+
+
+class SuccessfulOrdersExportTests(SimpleTestCase):
+    def test_csv_export_includes_all_paid_orders_with_requested_fields(self):
+        request = RequestFactory().post("/admin/orders/order/")
+        paid_orders = [
+            ("Test Customer", "HR-123", "08012345678"),
+            ("Another Customer", "HR-456", "+2348012345678"),
+        ]
+
+        with patch("orders.admin.Order.objects.filter") as filter_orders:
+            filter_orders.return_value.order_by.return_value.values_list.return_value = paid_orders
+            response = OrderAdmin(Order, admin.site).export_all_successful_orders_csv(
+                request,
+                Mock(),
+            )
+
+        self.assertEqual(
+            list(csv.reader(io.StringIO(response.content.decode("utf-8")))),
+            [
+                ["Name", "Order ID", "Phone Number"],
+                *[list(order) for order in paid_orders],
+            ],
+        )
+        self.assertEqual(
+            response["Content-Disposition"],
+            'attachment; filename="successful_orders.csv"',
+        )
+        filter_orders.assert_called_once_with(payment_status="paid")
+        filter_orders.return_value.order_by.assert_called_once_with("-created_at")
+        filter_orders.return_value.order_by.return_value.values_list.assert_called_once_with(
+            "name",
+            "order_id",
+            "phone",
+        )
 
 
 class ShippingModeTests(SimpleTestCase):

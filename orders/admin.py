@@ -1,3 +1,4 @@
+import csv
 import secrets
 from datetime import timedelta
 
@@ -84,7 +85,11 @@ class OrderAdmin(admin.ModelAdmin):
         }),
     )
 
-    actions = ['export_successful_orders_excel', 'mark_as_shipped']
+    actions = [
+        'export_all_successful_orders_csv',
+        'export_successful_orders_excel',
+        'mark_as_shipped',
+    ]
 
     # ---- list columns
     def payment_status_colored(self, obj):
@@ -119,6 +124,17 @@ class OrderAdmin(admin.ModelAdmin):
     def mark_as_shipped(self, request, queryset):
         updated_count = queryset.update(status='shipped')
         self.message_user(request, f'{updated_count} order(s) marked as shipped.')
+
+    @admin.action(description='Export ALL successful orders (CSV)')
+    def export_all_successful_orders_csv(self, request, queryset):
+        response = HttpResponse(content_type='text/csv; charset=utf-8')
+        response['Content-Disposition'] = 'attachment; filename="successful_orders.csv"'
+
+        writer = csv.writer(response)
+        writer.writerow(['Name', 'Order ID', 'Phone Number'])
+        orders = Order.objects.filter(payment_status='paid').order_by('-created_at')
+        writer.writerows(orders.values_list('name', 'order_id', 'phone'))
+        return response
 
     @admin.action(description='Export SUCCESSFUL orders to Excel')
     def export_successful_orders_excel(self, request, queryset):
